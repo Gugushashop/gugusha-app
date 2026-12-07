@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gugusha</title>
+<meta name="apple-mobile-web-app-title" content="Gugusha">
+<meta name="theme-color" content="#0b0406">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+// Ярлык на Gugusha Main Dashboard. Открыли с экрана «Домой» (в адресе go=1) — сразу переходим в дашборд.
+// Личный ключ ДМ/склада (?k=…) передаём дашборду как есть.
+var DASH = 'https://script.google.com/macros/s/AKfycbyv5SAVToVm-bqXZt3mclaoMtzQ4V4w2AqGxvkEqdasafuEG_e8C3FZmJ4N-kbiYIcv/exec';
+var q = new URLSearchParams(location.search), k = (q.get('k') || '').replace(/[^A-Za-z0-9]/g, '');
+var target = DASH + (k ? '?k=' + k : '');
+if (q.get('go') === '1') location.replace(target);
+</script>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0406;color:#f7eef0;font:16px/1.5 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;text-align:center}
+  main{padding:32px 24px;max-width:420px}
+  img{width:120px;height:120px;border-radius:50%;box-shadow:0 0 40px rgba(255,77,109,.35)}
+  h1{font-size:22px;margin:18px 0 6px}
+  p{color:#c9a3ab;margin:6px 0}
+  a.btn{display:inline-block;margin:18px 0 22px;background:#ff4d6d;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:12px}
+  ol{text-align:left;color:#c9a3ab;padding-left:20px;margin:0}
+  b{color:#f7eef0}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="GUGUSHA">
+  <h1>Gugusha Dashboard</h1>
+  <a class="btn" id="open" href="#">Открыть дашборд</a>
+  <p><b>Иконка на экран телефона</b></p>
+  <ol>
+    <li>iPhone: в Safari нажмите «Поделиться» → <b>«На экран Домой»</b> → «Добавить».</li>
+    <li>Android: в Chrome меню ⋮ → <b>«Добавить на главный экран»</b>.</li>
+    <li>Старую иконку с буквой G можно удалить.</li>
+  </ol>
+</main>
+<script>
+document.getElementById('open').href = target;
+// адрес, который сохранится на экране «Домой»: с go=1, чтобы ярлык сразу открывал дашборд
+q.set('go', '1'); history.replaceState(null, '', location.pathname + '?' + q.toString());
+</script>
+</body>
+</html>
