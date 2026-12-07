@@ -12,9 +12,13 @@
 <script>
 // Ярлык на Gugusha Main Dashboard. Открыли с экрана «Домой» (в адресе go=1) — сразу переходим в дашборд.
 // Личный ключ ДМ/склада (?k=…) передаём дашборду как есть.
-var DASH = 'https://script.google.com/macros/s/AKfycbyv5SAVToVm-bqXZt3mclaoMtzQ4V4w2AqGxvkEqdasafuEG_e8C3FZmJ4N-kbiYIcv/exec';
+// Сотрудники @gugushashop.com — адрес для домена: Google сам выберет корпоративный аккаунт,
+// даже если на телефоне вошли в несколько аккаунтов (иначе Google пишет «не удаётся открыть файл»).
+// ДМ и склад (личный ключ ?k=…) — общий адрес, они входят под любым своим аккаунтом Google.
+var ID = 'AKfycbyv5SAVToVm-bqXZt3mclaoMtzQ4V4w2AqGxvkEqdasafuEG_e8C3FZmJ4N-kbiYIcv';
 var q = new URLSearchParams(location.search), k = (q.get('k') || '').replace(/[^A-Za-z0-9]/g, '');
-var target = DASH + (k ? '?k=' + k : '');
+var target = k ? 'https://script.google.com/macros/s/' + ID + '/exec?k=' + k
+               : 'https://script.google.com/a/macros/gugushashop.com/s/' + ID + '/exec';
 if (q.get('go') === '1') location.replace(target);
 </script>
 <style>
